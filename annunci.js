@@ -24,7 +24,13 @@ window.addEventListener("scroll", () => {
 });
 
 fetch("./annunci.json")
-  .then((response) => response.json())
+  .then((response) => {
+    if (!response.ok) {
+      throw new Error("Impossibile caricare annunci.json");
+    }
+
+    return response.json();
+  })
   .then((announcements) => {
     data = announcements;
     setPriceRange(data);
@@ -109,7 +115,7 @@ function showCards(array) {
 
 function truncateWord(text) {
   if (text.length > 15) {
-    return `${text.split(" ")[0]}...`;
+    return `${text.slice(0, 15)}…`;
   }
 
   return text;
@@ -151,7 +157,6 @@ function globalFilter() {
 function bindEvents() {
   radioButtons.forEach((button) => {
     button.addEventListener("click", () => {
-      setPriceRange(filterByCategory(data));
       globalFilter();
     });
   });

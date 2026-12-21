@@ -34,8 +34,8 @@
 
     <header class="hero-annunci d-flex align-items-center">
       <div class="container text-center">
-        <h1 class="display-5 mb-2">Il team dietro Presto.it</h1>
-        <p class="mb-0">Apri il radar e seleziona un profilo per vedere competenze e ruolo del team.</p>
+        <h1 class="display-5 mb-2">Chi siamo</h1>
+        <p class="mb-0">Apri il selettore e scegli un profilo. La card mostra l’immagine sul fronte e la descrizione sul retro.</p>
       </div>
     </header>
 
@@ -44,20 +44,20 @@
         <div class="row g-4 align-items-center">
           <div class="col-12 col-lg-6 d-flex justify-content-center">
             <div id="teamCircle" class="team-circle" aria-label="Selettore team">
-              <button id="circleOpener" type="button" class="circle-opener" aria-label="Apri selettore team">
+              <button id="circleOpener" type="button" class="circle-opener" aria-label="Apri selettore team" aria-expanded="false">
                 <span id="openerIcon" class="opener-icon">+</span>
               </button>
             </div>
           </div>
 
           <div class="col-12 col-lg-6 d-flex justify-content-center">
-            <article id="flipCard" class="team-flip-card flip-card" aria-live="polite">
-              <div class="team-flip-inner flip-card-inner">
-                <div id="teamCardFront" class="team-flip-front inner-face"></div>
-                <div class="team-flip-back inner-back">
+            <article id="flipCard" class="flip-card" aria-live="polite">
+              <div class="inner">
+                <div id="teamCardFront" class="inner-face"></div>
+                <div class="inner-back">
                   <h2 id="teamCardName" class="h4 mb-2">Seleziona un profilo</h2>
                   <p id="teamCardRole" class="mb-2">Clicca su uno dei membri per vedere i dettagli.</p>
-                  <p id="teamCardBio" class="small mb-0">Ogni profilo racconta il contributo diretto al progetto Presto.it.</p>
+                  <p id="teamCardBio" class="small mb-0">La descrizione viene aggiornata con JavaScript.</p>
                 </div>
               </div>
             </article>
@@ -67,7 +67,7 @@
     </main>
 
     <footer class="py-4 bg-black text-center text-white">
-      <small>Presto.it - Il nostro team, il tuo marketplace</small>
+      <small>Presto.it · Progetto didattico</small>
     </footer>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>

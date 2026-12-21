@@ -37,7 +37,6 @@ const teachers = [
 
 let isOpen = false;
 let memberNodes = [];
-let flipTimeout;
 
 window.addEventListener("scroll", () => {
   const scrolled = window.scrollY;
@@ -55,10 +54,12 @@ window.addEventListener("scroll", () => {
 
 createMemberNodes();
 positionMemberNodes();
+window.addEventListener("resize", positionMemberNodes);
 
 circleOpener.addEventListener("click", () => {
   isOpen = !isOpen;
   openerIcon.classList.toggle("is-open", isOpen);
+  circleOpener.setAttribute("aria-expanded", String(isOpen));
   positionMemberNodes();
 });
 
@@ -73,13 +74,7 @@ function createMemberNodes() {
     node.addEventListener("click", () => {
       setActiveMember(index);
       updateCard(teacher);
-      playFlipAnimation();
-
-      if (!isOpen) {
-        isOpen = true;
-        openerIcon.classList.add("is-open");
-        positionMemberNodes();
-      }
+      flipCard.classList.add("is-flipped");
     });
 
     teamCircle.appendChild(node);
@@ -87,25 +82,12 @@ function createMemberNodes() {
   });
 }
 
-function playFlipAnimation() {
-  if (!flipCard) {
-    return;
-  }
-
-  flipCard.classList.remove("is-flipped");
-  void flipCard.offsetWidth;
-  flipCard.classList.add("is-flipped");
-
-  clearTimeout(flipTimeout);
-  flipTimeout = setTimeout(() => {
-    flipCard.classList.remove("is-flipped");
-  }, 850);
-}
-
 function positionMemberNodes() {
   const radius = window.innerWidth < 576 ? 108 : 132;
 
   memberNodes.forEach((node, index) => {
+    node.hidden = !isOpen;
+
     if (!isOpen) {
       node.style.transform = "translate(-50%, -50%) rotate(0deg) translate(0px) rotate(0deg)";
       return;

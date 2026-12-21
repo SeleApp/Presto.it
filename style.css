@@ -321,15 +321,13 @@ body {
   box-shadow: 0 0 0 3px rgba(255, 232, 31, 0.35);
 }
 
-.team-flip-card,
 .flip-card {
   width: 290px;
   height: 390px;
   perspective: 900px;
 }
 
-.team-flip-inner,
-.flip-card-inner {
+.flip-card > .inner {
   width: 100%;
   height: 100%;
   position: relative;
@@ -337,14 +335,11 @@ body {
   transform-style: preserve-3d;
 }
 
-.team-flip-card:hover .team-flip-inner,
-.flip-card:hover .flip-card-inner,
-.flip-card.is-flipped .flip-card-inner {
+.flip-card:hover > .inner,
+.flip-card.is-flipped > .inner {
   transform: rotateY(180deg);
 }
 
-.team-flip-front,
-.team-flip-back,
 .inner-face,
 .inner-back {
   width: 100%;
@@ -357,7 +352,7 @@ body {
   backface-visibility: hidden;
 }
 
-.team-flip-front {
+.flip-card .inner-face {
   background-color: #d7d7d7;
   background-position: center;
   background-size: cover;
@@ -365,7 +360,7 @@ body {
   box-shadow: 8px 8px 0 var(--yellow);
 }
 
-.team-flip-back {
+.flip-card .inner-back {
   transform: rotateY(180deg);
   background-color: #fff;
   padding: 1rem;
@@ -376,9 +371,6 @@ body {
   box-shadow: 8px 8px 0 var(--yellow);
 }
 
-.inner-back {
-  transform: rotateY(180deg);
-}
 
 @media (max-width: 991px) {
   body {
@@ -408,7 +400,7 @@ body {
     margin-top: 0;
   }
 
-  .team-flip-card {
+  .flip-card {
     width: 260px;
     height: 350px;
   }
